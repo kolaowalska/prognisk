@@ -1,0 +1,9 @@
+#!/bin/bash
+BIN_DIR="$HOME/uni/pn/bin"
+
+if [ -z "$1" ]; then
+    echo "Usage: run <program>"
+    exit 1
+fi
+
+"$BIN_DIR/$1"
