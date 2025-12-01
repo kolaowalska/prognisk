@@ -1,4 +1,4 @@
-BITS 32
+bits 32
 
 section .text
     global sort

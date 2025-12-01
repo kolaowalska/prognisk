@@ -10,7 +10,7 @@ segment .text
 evaluate:
     push ebp
     mov ebp, esp
-    sub esp, 8
+    ; sub esp, 8
 
     fld x
     fld x

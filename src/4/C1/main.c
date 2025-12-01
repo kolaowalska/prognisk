@@ -1,16 +1,10 @@
 #include <stdio.h>
 
-int multiply(int n, int *tab);
+int iloraz(int a, int b);
 
 int main(){
-  int tab[] = {1, 2, 3, 4, 5, 6, 7, 8, -9, 10};
-
-  printf("%d\n", multiply(1, tab) );
-  printf("%d\n", multiply(2, tab) );
-  printf("%d\n", multiply(4, tab) );
-  printf("%d\n", multiply(5, tab) );
-  printf("%d\n", multiply(7, tab) );
-  printf("%d\n", multiply(10, tab) );
-
+  int c=1, d=2;
+  scanf("%d %d",&c,&d);
+  printf("%d\n", iloraz(c,d));
   return 0;
 }

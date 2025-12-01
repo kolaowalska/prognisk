@@ -1,3 +1,5 @@
+bits 32
+
 section .data
     input db "%d %d", 0
     zerodiv db "0", 10, 0
@@ -7,9 +9,9 @@ section .data
 
 section .text
     extern printf, scanf
-    global main
+    global iloraz
 
-main:
+iloraz:
     push ebp
     mov ebp, esp
 
@@ -42,8 +44,5 @@ main:
     pop ebp
 
     xor eax, eax
-    ; leave
+    leave
     ret
-
-; nasm -o 4_1.obj -felf 4_1.asm
-; gcc -m32 -no-pie 4_1.obj -o 4_1

@@ -1,7 +1,6 @@
 bits 64
-default rel
 
-section .rodata
+section .data
     one dq 1.0
 
 section .text
@@ -12,12 +11,11 @@ section .text
 ; b -> XMM1
 ; c -> XMM2
 ; n -> RDI
-; RAX - liczba liczb zp umieszczonych w SSE
 
 wartosc:
     push rbp
     mov rbp, rsp
-    sub rsp, 16 ; wynik/wyrownanie stosu
+    ; sub rsp, 16 ; wynik/wyrownanie stosu - czemu bez tego tez dziala normalnie?
 
     movapd xmm3, xmm0 ; a
     mulsd xmm3, xmm2 ; a * x
@@ -27,11 +25,11 @@ wartosc:
     test eax, eax
     jnz .pow
 
-    movsd xmm0, [rel one]
+    movsd xmm0, [rel one] ; movsd bo przenosimy liczbe typu double
     jmp .exit
 
 .pow:
-    movapd xmm0, xmm3
+    movapd xmm0, xmm3 ; movapd bo przenosimy caly rejestr (ale movsd tez dziala?)
     cmp eax, 1
     jle .exit
 

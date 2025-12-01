@@ -1,21 +1,21 @@
 bits 64
 
-global suma
 section .text
+    global suma
 
 ; EDI - n
 ; RSI - *tab
 
 suma:
-    xor eax, eax
+    xor rax, rax
     test edi, edi
     jle .exit
 
-    mov rcx, rdi
+    mov rcx, rdi ; dlaczego to dziala?
     mov rdx, rsi
 
 .loop:
-    add eax, dword [rdx]
+    add rax, [rdx]
     add rdx, 4
     sub rcx, 1
     jnz .loop
