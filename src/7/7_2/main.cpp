@@ -3,8 +3,7 @@
 extern "C" double wartosc (double a, double b, double x, int n);
 
 int main() {
-    int tab[] = {1, 2, 3, 4};
-    std::cout << suma(4, tab) << "\n";
+    std::cout << wartosc(4.0, 3.0, 2.0, 2) << "\n";
 
     return 0;
 }
