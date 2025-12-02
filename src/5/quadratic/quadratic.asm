@@ -48,6 +48,14 @@ quadratic:
     mov ebx, r1
     fstp qword [ebx]
 
+    fld b
+    fld delta
+
+
+
+no_real_solutions:
+    mov eax, 0
+
 quit:
     pop ebx
     mov esp, ebp
