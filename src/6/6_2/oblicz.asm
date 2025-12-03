@@ -12,11 +12,9 @@ section .text
 
 
 oblicz:
-   push ebp ; ramka stosu
+   push ebp
    mov ebp, esp
-   sub esp, 20 ; rezerwujemy 20 bajtow na zmienne lokalne
-
-   ;tu jest jakies mambo dzambo, ja nie rozumiec   
+   sub esp, 20
 
    mov eax, a ; eax = a
    mov stop_var, ax ; warunek stopu = a (short - 2 bajty)
@@ -25,7 +23,7 @@ oblicz:
 
    petla:
       mov eax, result ; eax = result
-      imul eax, b ; eax = eax * b (eax = result * b)
+      imul eax, b ; eax = result * b
       mov result, eax ; result = eax = result*b
 
       movzx eax, i ; eax = i - rozszerzenie z 16 bitow do 32 (short => int)
@@ -46,12 +44,12 @@ oblicz:
 
    add eax, edx ; eax += edx
    ; liczba dodatnia => eax + 0 = eax
-   ; liczba ujemna => eax + 31 
+   ; liczba ujemna => eax + 31
 
    ;AND - operator bitowy, zwraca 1 - jezeli oba bity sa rowne 1
    ;                       zwraca 0 - jezeli sa 0 i 0, 1 i 0 oraz 0 i 1
 
-   and eax, 31 ; robi nam dzialajace result % 32 dla liczb ujemnych 
+   and eax, 31 ; robi nam dzialajace result % 32 dla liczb ujemnych
    ; w przypadku liczby l. dodatniej po prostu modulo 32
    ; w przypadku ujemnej, robi nam liczbe dodatnia w zakresie 0-31
    ; i pozniej po odjeciu dostaniemy oczekiwane modulo
@@ -64,19 +62,19 @@ oblicz:
    mov eax, c ; eax = c
    add eax, edx ; eax += edx <=> eax = c + result % 32
    leave
-   ret  
+   ret
 
    ; PRZYKLAD MAMBO JUMBO Z PRZESUNIECIEM BITOWYM - DODATNI
    ; eax = 37
    ; cdq - robi nam EDX'a wypelnionego zerami
    ; shr edx, 27 - nadal same zera
-   ; add eax, edx - 37 + 0 = 37 
+   ; add eax, edx - 37 + 0 = 37
    ; and eax, 31
    ; 37 = 0010 0101
    ; 31 = 0001 1111
    ; AND = 00000101 <=> eax = 5
    ; sub eax, edx - 5 - 0 = 5
-   ; eax = 5 --- 37 % 32 = 5 
+   ; eax = 5 --- 37 % 32 = 5
 
    ; PRZYKLAD MAMBO JUMBO Z PRZESUNIECIEM BITOWYM - UJEMNY
    ; eax = -37
@@ -88,6 +86,6 @@ oblicz:
    ; 31 =  0000 0000 0000 0000 0000 0000 0001 1111
    ; AND = 0000 0000 0000 0000 0000 0000 0001 1010 <=> eax = 26
    ; sub eax, edx - 26 - 31 = -5
-   ; eax = -5 --- -37 % 32 = -5 
+   ; eax = -5 --- -37 % 32 = -5
 
 

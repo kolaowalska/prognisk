@@ -8,7 +8,7 @@ long oblicz(short a, int b, long c) {
         result *= b;
     }
 
-    result = result % 32;
+    result %= 32;
     return c + result;
 }
 
@@ -16,8 +16,10 @@ int main() {
     short a;
     int b;
     long c;
+
     printf("podaj trzy liczby: ");
     scanf("%hd %d %ld", &a, &b, &c);
     printf("wynik: %ld \n", oblicz(a, b, c));
+
     return 0;
 }
