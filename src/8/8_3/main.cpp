@@ -7,16 +7,19 @@ void zeruj(unsigned int * tablica, unsigned int n);
 
 class BigInt{
   unsigned int rozmiar;
-  unsigned int * dane;
+  unsigned int *dane;
+
 public:
   explicit BigInt(unsigned int rozmiar)
   : rozmiar(rozmiar), dane( new unsigned[rozmiar] ){
     zeruj(dane, rozmiar);
   }
+
   BigInt(const BigInt & x)
-  :  rozmiar(x.rozmiar),       dane(new unsigned[x.rozmiar]){
+  :  rozmiar(x.rozmiar), dane(new unsigned[x.rozmiar]){
     kopiuj(dane, x.dane, x.rozmiar);
   }
+
   BigInt & operator=(const BigInt & x) {
     if(rozmiar != x.rozmiar){
       unsigned * tmp = new unsigned[x.rozmiar];
@@ -27,9 +30,11 @@ public:
     kopiuj(dane, x.dane, x.rozmiar);
     return *this;
   }
+
   ~BigInt(){
     delete[] dane;
   }
+
   // do zaimplementowania w zadaniu 3
   int dodaj(unsigned int n);
   int pomnoz(unsigned int n);
@@ -38,6 +43,25 @@ public:
   friend std::ostream & operator << (std::ostream & str, const BigInt & x);
 
   // do zaimplementowania w zadaniu 4
-  friend BigInt operator+ (const BigInt & a, const BigInt & b);
-  friend BigInt operator- (const BigInt & a, const BigInt & b);
+  friend BigInt operator+(const BigInt & a, const BigInt & b);
+  friend BigInt operator-(const BigInt & a, const BigInt & b);
 };
+
+int BigInt::dodaj(unsigned int n) {
+    return 0;
+}
+
+int BigInt::pomnoz(unsigned int n) {
+  return 0;
+}
+
+int BigInt::podzielZReszta(unsigned int n) {
+  return 0;
+}
+
+int main() {
+  BigInt bigint = BigInt(2);
+  bigint.dodaj(2);
+
+  return 0;
+}
