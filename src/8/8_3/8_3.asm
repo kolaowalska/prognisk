@@ -1,32 +1,33 @@
-;void kopiuj(unsigned int * cel, unsigned int * zrodlo, unsigned int n);
-;void zeruj(unsigned int * tablica, unsigned int n);
-
-
-section .data
-    Zeros times 100 dd 0
-
 section .text
-global _Z6kopiujPjS_j, _Z5zerujPjj, _ZN6BigInt5dodajEj, _ZN6BigInt6pomnozEj, _ZN6BigInt14podzielZResztaEj
+    global _Z6kopiujPjS_j, _Z5zerujPjj, _ZN6BigInt5dodajEj, _ZN6BigInt6pomnozEj, _ZN6BigInt14podzielZResztaEj
+
+; ================= kopiuj =================
 _Z6kopiujPjS_j:
+; rdi - cel
+; rsi - zrodlo
+; rdx - n
     cld
-    mov rcx, rdx ; n
-    rep movsd
+    mov ecx, edx ; laduje n do rcx
+    rep movsd ; rep powtarza instrukcje rcx razy
     ret
 
+; ================= zeruj =================
 _Z5zerujPjj:
+; rdi - cel
+; rsi - n
     cld
-    ; rdi -> tablica
-    mov ecx, esi ; n
-    lea rsi, [rel Zeros]
-    rep movsd
+    mov rax, 0 ; zero do zerowania
+    mov rcx, rsi ; laduje n do rcx
+    rep stosd
     ret
 
-; rdi = BigInt* (this)
-; esi = n
-; [rdi] <- rozmiar (4 + 4 bajty)
-; [rdi + 8] <- dane (4 bajty)
-; [rdi + 12] <- n
+; ================= dodaj =================
+; [rdi] <- rozmiar (4 bajty)
+; [rdi + 8] <- dane (8 bajtow, ale przez offset znajduje sie na pozycji podzielnej przez 8)
+
 _ZN6BigInt5dodajEj:
+; rdi - BigInt* (this)
+; esi - n
 
 
 .loop:
@@ -37,14 +38,15 @@ _ZN6BigInt5dodajEj:
 
 .exit:
 
-
-
-; rdi = BigInt* (this)
-; esi = n
+; ================= pomnoz =================
 _ZN6BigInt6pomnozEj:
+; rdi - BigInt* (this)
+; esi - n
 
 
+; ================= podziel z reszta =================
 
-; rdi = BigInt* (this)
-; esi = n
+
 _ZN6BigInt14podzielZResztaEj:
+; rdi - BigInt* (this)
+; esi - n

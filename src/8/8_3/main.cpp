@@ -6,10 +6,10 @@ void kopiuj(unsigned int * cel, unsigned int * zrodlo, unsigned int n);
 void zeruj(unsigned int * tablica, unsigned int n);
 
 class BigInt{
+public: // potrzebne do offsetof
   unsigned int rozmiar;
   unsigned int *dane;
 
-public:
   explicit BigInt(unsigned int rozmiar)
   : rozmiar(rozmiar), dane( new unsigned[rozmiar] ){
     zeruj(dane, rozmiar);
@@ -48,7 +48,7 @@ public:
 };
 
 int BigInt::dodaj(unsigned int n) {
-    return 0;
+  return 0;
 }
 
 int BigInt::pomnoz(unsigned int n) {
@@ -62,6 +62,9 @@ int BigInt::podzielZReszta(unsigned int n) {
 int main() {
   BigInt bigint = BigInt(2);
   bigint.dodaj(2);
+
+  std::cout << "offset of uint rozmiar = " << offsetof(BigInt, rozmiar) << std::endl;
+  std::cout << "offset of uint* dane = " << offsetof(BigInt, dane) << std::endl;
 
   return 0;
 }

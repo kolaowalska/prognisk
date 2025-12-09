@@ -1,8 +1,10 @@
 global _Z6rotateji, _Z6rotatehi
 
 ; unsigned int rotate(unsigned int x, int n = 1);
-; x -> edi, n -> esi, result -> eax
-_Z6rotateji: ;
+_Z6rotateji:
+; edi <- x
+; esi <- n
+; eax <- result
     mov ecx, esi ; n -> ecx, cl uzywany przez rol
     and ecx, 0x1f ; n = n & 31 (n mod 32)
     rol edi, cl ; obracamy 32-bitowe x w lewo o cl
@@ -10,8 +12,10 @@ _Z6rotateji: ;
     ret
 
 ; unsigned char rotate(unsigned char x, int n = 1);
-; x -> edi, n -> esi, result -> al
 _Z6rotatehi:
+; edi <- x
+; esi <- n
+; al <- result
     mov eax, 0 ; czyscimy rejestr wyniku
     and edi, 0xff ; maska na dolne 8 bitow
 

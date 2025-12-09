@@ -149,6 +149,8 @@ _ZN6BigInt14podzielZResztaEj:
 main:
 .LFB1997:
 	.cfi_startproc
+	.cfi_personality 0x9b,DW.ref.__gxx_personality_v0
+	.cfi_lsda 0x1b,.LLSDA1997
 	push	rbp
 	.cfi_def_cfa_offset 16
 	.cfi_offset 6, -16
@@ -163,11 +165,24 @@ main:
 	lea	rax, -48[rbp]
 	mov	esi, 2
 	mov	rdi, rax
+.LEHB0:
 	call	_ZN6BigIntC1Ej
+.LEHE0:
 	lea	rax, -48[rbp]
 	mov	esi, 2
 	mov	rdi, rax
 	call	_ZN6BigInt5dodajEj
+	mov	rax, QWORD PTR -40[rbp]
+	lea	rdx, _ZSt4cout[rip]
+	mov	rsi, rax
+	mov	rdi, rdx
+.LEHB1:
+	call	_ZNSolsEPKv@PLT
+	mov	rdx, QWORD PTR _ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_@GOTPCREL[rip]
+	mov	rsi, rdx
+	mov	rdi, rax
+	call	_ZNSolsEPFRSoS_E@PLT
+.LEHE1:
 	mov	ebx, 0
 	lea	rax, -48[rbp]
 	mov	rdi, rax
@@ -175,15 +190,62 @@ main:
 	mov	eax, ebx
 	mov	rdx, QWORD PTR -24[rbp]
 	sub	rdx, QWORD PTR fs:40
-	je	.L16
+	je	.L18
+	jmp	.L20
+.L19:
+	mov	rbx, rax
+	lea	rax, -48[rbp]
+	mov	rdi, rax
+	call	_ZN6BigIntD1Ev
+	mov	rax, rbx
+	mov	rdx, QWORD PTR -24[rbp]
+	sub	rdx, QWORD PTR fs:40
+	je	.L17
 	call	__stack_chk_fail@PLT
-.L16:
+.L17:
+	mov	rdi, rax
+.LEHB2:
+	call	_Unwind_Resume@PLT
+.LEHE2:
+.L20:
+	call	__stack_chk_fail@PLT
+.L18:
 	mov	rbx, QWORD PTR -8[rbp]
 	leave
 	.cfi_def_cfa 7, 8
 	ret
 	.cfi_endproc
 .LFE1997:
+	.section	.gcc_except_table,"a",@progbits
+.LLSDA1997:
+	.byte	0xff
+	.byte	0xff
+	.byte	0x1
+	.uleb128 .LLSDACSE1997-.LLSDACSB1997
+.LLSDACSB1997:
+	.uleb128 .LEHB0-.LFB1997
+	.uleb128 .LEHE0-.LEHB0
+	.uleb128 0
+	.uleb128 0
+	.uleb128 .LEHB1-.LFB1997
+	.uleb128 .LEHE1-.LEHB1
+	.uleb128 .L19-.LFB1997
+	.uleb128 0
+	.uleb128 .LEHB2-.LFB1997
+	.uleb128 .LEHE2-.LEHB2
+	.uleb128 0
+	.uleb128 0
+.LLSDACSE1997:
+	.text
 	.size	main, .-main
+	.hidden	DW.ref.__gxx_personality_v0
+	.weak	DW.ref.__gxx_personality_v0
+	.section	.data.rel.local.DW.ref.__gxx_personality_v0,"awG",@progbits,DW.ref.__gxx_personality_v0,comdat
+	.align 8
+	.type	DW.ref.__gxx_personality_v0, @object
+	.size	DW.ref.__gxx_personality_v0, 8
+DW.ref.__gxx_personality_v0:
+	.quad	__gxx_personality_v0
+	.globl	__gxx_personality_v0
 	.ident	"GCC: (GNU) 15.2.1 20251112"
 	.section	.note.GNU-stack,"",@progbits
