@@ -11,7 +11,7 @@ suma:
     test edi, edi
     jle .exit
 
-    mov rcx, rdi ; dlaczego to dziala?
+    mov rcx, rdi
     mov rdx, rsi
 
 .loop:

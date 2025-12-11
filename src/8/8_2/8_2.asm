@@ -1,5 +1,4 @@
-section .text
-    global _Z6kopiujPjS_j, _Z5zerujPjj
+global _Z6kopiujPjS_j, _Z5zerujPjj
 
 ; void kopiuj(unsigned int* cel, unsigned int* zrodlo, unsigned int n);
 

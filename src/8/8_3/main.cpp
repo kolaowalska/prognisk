@@ -38,13 +38,13 @@ public: // potrzebne do offsetof
   // do zaimplementowania w zadaniu 3
   int dodaj(unsigned int n);
   int pomnoz(unsigned int n);
-  int podzielZReszta(unsigned int n);
+  unsigned int podzielZReszta(unsigned int n);
   BigInt & operator=(const char * liczba);
   friend std::ostream & operator << (std::ostream & str, const BigInt & x);
 
   // do zaimplementowania w zadaniu 4
-  friend BigInt operator+(const BigInt & a, const BigInt & b);
-  friend BigInt operator-(const BigInt & a, const BigInt & b);
+  friend BigInt operator+(const BigInt &a, const BigInt &b);
+  friend BigInt operator-(const BigInt &a, const BigInt &b);
 };
 
 int BigInt::dodaj(unsigned int n) {
@@ -55,7 +55,7 @@ int BigInt::pomnoz(unsigned int n) {
   return 0;
 }
 
-int BigInt::podzielZReszta(unsigned int n) {
+unsigned int BigInt::podzielZReszta(unsigned int n) {
   return 0;
 }
 
