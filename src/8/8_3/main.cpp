@@ -1,11 +1,14 @@
 #include <iostream>
-// Funkcje z zadania 2
-// kopiuje n liczb typu int z zrodla do celu
-void kopiuj(unsigned int * cel, unsigned int * zrodlo, unsigned int n);
-// zeruje tablice liczb typu int o rozmiarze n
-void zeruj(unsigned int * tablica, unsigned int n);
+#include <climits>
+#include <iomanip>
+#include <cstring>
+#include <algorithm>
+#include <vector>
 
-class BigInt{
+void kopiuj(unsigned int* cel, unsigned int* zrodlo, unsigned int n);
+void zeruj(unsigned int* tablica, unsigned int n);
+
+class BigInt {
 public: // potrzebne do offsetof
   unsigned int rozmiar;
   unsigned int *dane;
@@ -35,36 +38,77 @@ public: // potrzebne do offsetof
     delete[] dane;
   }
 
-  // do zaimplementowania w zadaniu 3
   int dodaj(unsigned int n);
   int pomnoz(unsigned int n);
   unsigned int podzielZReszta(unsigned int n);
-  BigInt & operator=(const char * liczba);
-  friend std::ostream & operator << (std::ostream & str, const BigInt & x);
+  BigInt & operator=(const char* liczba) {
+    size_t length = std::strlen(liczba);
+    unsigned int needed = (length + 9) / 2; // tyle mniej wiecej cyfr na 32-bitowego inta??
+
+    if (rozmiar < needed) { // jesli tablica jest za mala itp itd
+      delete[] dane;
+      rozmiar = needed;
+      dane = new unsigned[rozmiar];
+    }
+
+    zeruj(dane, rozmiar);
+
+    while (*liczba != '\0') {
+      unsigned int cyfra = *liczba - '0';
+      pomnoz(10);
+      dodaj(cyfra);
+      ++liczba;
+    }
+    return *this;
+  }
+
+  friend std::ostream & operator<<(std::ostream &str, const BigInt &x) {
+    bool isZero = true;
+
+    for (unsigned int i = 0; i < x.rozmiar; ++i) {
+      if (x.dane[i] != 0) {
+        isZero = false;
+        break;
+      }
+    }
+
+    if (isZero) {
+      str << "0";
+      return str;
+    }
+
+    BigInt aux(x);
+    std::string out = "";
+
+    while (true) {
+      bool isEmpty = true;
+      for (unsigned int i = 0; i < aux.rozmiar; ++i) {
+        if (aux.dane[i] != 0) {
+          isEmpty = false;
+          break;
+        }
+      }
+      if (isEmpty) break;
+      unsigned int remainder = aux.podzielZReszta(10);
+      out += std::to_string(remainder);
+    }
+    std::reverse(out.begin(), out.end());
+    str << out;
+    return str;
+  }
 
   // do zaimplementowania w zadaniu 4
   friend BigInt operator+(const BigInt &a, const BigInt &b);
   friend BigInt operator-(const BigInt &a, const BigInt &b);
 };
 
-int BigInt::dodaj(unsigned int n) {
-  return 0;
-}
-
-int BigInt::pomnoz(unsigned int n) {
-  return 0;
-}
-
-unsigned int BigInt::podzielZReszta(unsigned int n) {
-  return 0;
-}
 
 int main() {
-  BigInt bigint = BigInt(2);
-  bigint.dodaj(2);
+    BigInt a(10);
+    a = "12345678901234567890";
+    std::cout << "a: " << a << std::endl;
+    a.dodaj(5);
+    std::cout << "a + 5:   " << a << std::endl;
 
-  std::cout << "offset of uint rozmiar = " << offsetof(BigInt, rozmiar) << std::endl;
-  std::cout << "offset of uint* dane = " << offsetof(BigInt, dane) << std::endl;
-
-  return 0;
+    return 0;
 }
