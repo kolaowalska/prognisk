@@ -97,7 +97,6 @@ public: // potrzebne do offsetof
     return str;
   }
 
-  // do zaimplementowania w zadaniu 4
   friend BigInt operator+(const BigInt &a, const BigInt &b);
   friend BigInt operator-(const BigInt &a, const BigInt &b);
 };
@@ -105,10 +104,14 @@ public: // potrzebne do offsetof
 
 int main() {
     BigInt a(10);
-    a = "12345678901234567890";
+    a = "420";
     std::cout << "a: " << a << std::endl;
     a.dodaj(5);
-    std::cout << "a + 5:   " << a << std::endl;
+    std::cout << "a + 5: " << a << std::endl;
+    a.pomnoz(2);
+    std::cout << "a * 2: " << a << std::endl;
+    a.podzielZReszta(3);
+    std::cout << "a / 3: " << a << std::endl;
 
     return 0;
 }

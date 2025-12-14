@@ -1,6 +1,6 @@
 global _Z6kopiujPjS_j, _Z5zerujPjj, _ZN6BigInt5dodajEj, _ZN6BigInt6pomnozEj, _ZN6BigInt14podzielZResztaEj
 
-; ================= kopiuj =================
+; ================= kopiuj ================
 _Z6kopiujPjS_j:
 ; rdi - cel
 ; rsi - zrodlo
