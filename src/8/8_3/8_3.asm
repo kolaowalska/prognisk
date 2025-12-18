@@ -1,5 +1,10 @@
-global _Z6kopiujPjS_j, _Z5zerujPjj, _ZN6BigInt5dodajEj, _ZN6BigInt6pomnozEj, _ZN6BigInt14podzielZResztaEj
-
+; zadanie 2:
+global _Z6kopiujPjS_j, _Z5zerujPjj
+; zadanie 3:
+global _ZN6BigInt5dodajEj, _ZN6BigInt6pomnozEj, _ZN6BigInt14podzielZResztaEj
+; zadanie 4:
+global  _ZplRK6BigIntS1_, _ZmiRK6BigIntS1_
+extern _ZN6BigIntC1Ej
 ; ================= kopiuj ================
 _Z6kopiujPjS_j:
 ; rdi - cel
@@ -146,3 +151,103 @@ _ZN6BigInt14podzielZResztaEj:
 .return_zero:
     xor eax, eax
     ret
+
+; ================= operator+ =================
+; friend BigInt operator+(const BigInt &a, const BigInt &b)
+_ZplRK6BigIntS1_:
+; rdi - &c
+; rsi - BigInt& a
+; rdx - BigInt& b
+
+    push rbx
+    push r12
+    push r13
+    push r14
+    push r15
+
+    mov r8d, [rsi] ; r8d = a.size()
+    mov r9d, [rdx] ; r9d = b.size()
+
+    cmp r8d, r9d ; sprawdczamy czy a.size() > b.size()
+    jge .larger_a
+
+    mov r12, rdx ; r12 = b (wieksze)
+    mov r13, rsi ; r13 = a (mniejsze)
+    mov r14d, r9d ; r14d = max_size
+    mov r15d, r8d ; r15d = min_size
+    jmp .construct
+
+.larger_a:
+    mov r12, rsi ; r12 = a (wieksze)
+    mov r13, rdx ; r13 = b (mniejsze)
+    mov r14d, r8d ; r14d = max_size
+    mov r15d, r9d ; r15d = min_size
+
+.construct:
+; PZU przezorny zawsze ubezpieczony wiec alokujemy (max_size + 1)
+
+    push rdi ; zapisujemy wskaznik na obiekt wynikowy
+    push r12  ; zapisujemy wskaznik na wiekszy BigInt
+    push r13 ; zapisujemy wskaznik na mniejszy BigInt
+    push r14 ; zapisujemy max_size
+    push r15 ; zapisujemy min_size
+
+    lea esi, [r14d + 1]
+    call _ZN6BigIntC1Ej ; wywolanie konstruktora
+
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rdi ; przywrocenie wskaznika na obiekt wynikowy
+
+    mov r8, [rdi + 8] ; r8 = c -> dane
+    mov r9, [r12 + 8] ; r12 = max(a, b) -> dane
+    mov r10, [r13 + 8] ; r10 = min(a, b) -> dane
+
+    xor rcx, rcx ; counter
+    xor rax, rax
+    clc ; czyscimy carry flag
+
+.add_both:
+    cmp ecx, r15d ; if (count >= min_size)
+    jge .add_tail ; przetwarzamy nadwyzke z dluzszego obiektu
+
+    mov eax, [r9 + 4 * rcx] ; ladujemy max(a, b)[i]
+    adc eax, [r10 + 4 * rcx] ; ladujemy min(a, b)[i] + carry
+    mov [r8 + 4 * rcx], eax ; wynik wstawiamy do c[i]
+
+    inc rcx
+    jmp .add_both
+
+.add_tail:
+    cmp ecx, r14d ; if (count >= max_size)
+    jge .add_final_carry
+
+    mov eax, [r9 + 4 * rcx] ; ladujemy max(a, b)[i]
+    adc eax, 0 ; dodajemy 0 + carry
+    mov [r8 + 4 * rcx], eax ; wynik wstawiamy do c[i]
+
+    inc rcx
+    jmp .add_tail
+
+.add_final_carry:
+    mov dword [r8 + 4 * rcx], 0 ; czyscimy ostatnia cyfre
+    adc dword [r8 + 4 * rcx], 0 ; dodajemy jakies carry jesli wgl istnieje
+
+    mov rax, rdi ; zwracamy wskaznik this
+
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbx
+    ret
+
+; ================= operator- =================
+; friend BigInt operator-(const BigInt &a, const BigInt &b)
+_ZmiRK6BigIntS1_:
+; rdi - &c
+; rsi - BigInt& a
+; rdx - BigInt& b
+

@@ -104,14 +104,23 @@ public: // potrzebne do offsetof
 
 int main() {
     BigInt a(10);
+    BigInt b(10);
     a = "420";
-    std::cout << "a: " << a << std::endl;
-    a.dodaj(5);
-    std::cout << "a + 5: " << a << std::endl;
-    a.pomnoz(2);
-    std::cout << "a * 2: " << a << std::endl;
-    a.podzielZReszta(3);
-    std::cout << "a / 3: " << a << std::endl;
+    b = "69";
+
+    // std::cout << "a: " << a << std::endl;
+    // a.dodaj(5);
+    // std::cout << "a + 5: " << a << std::endl;
+    // a.pomnoz(2);
+    // std::cout << "a * 2: " << a << std::endl;
+    // a.podzielZReszta(3);
+    // std::cout << "a / 3: " << a << std::endl;
+
+    std::cout << "a = " << a << ", b = " << b << std::endl;
+    BigInt c = a + b;
+    std::cout << "c = a + b = " << c << std::endl;
+    // std::cout << "SUBTRACTION OVERLOAD" << std::endl;
+    // BigInt d = b - a;
 
     return 0;
 }
