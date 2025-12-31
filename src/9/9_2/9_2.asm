@@ -23,7 +23,6 @@ gradientSSE:
 
     mov r11, r10 ; rzad ponizej
     add r11, r8
-
     mov r12, r10 ; rzad powyzej
     sub r12, r8
 
@@ -43,7 +42,7 @@ gradientSSE:
     sqrtps xmm1, xmm1 ; pierwiastek
     mulps xmm1, xmm0 ; mnozenie przez skalar
 
-    movups [rdi + r9], xmm1 ; zapisujemy
+    movups [rdi + r9], xmm1 ; zapisujemy pod odpowiedni adres
 
     add r9, 16
     jmp .loop
