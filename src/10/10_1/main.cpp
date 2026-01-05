@@ -1,36 +1,46 @@
-#include <cstdio>
-#include <time.h>
 #include <cstdlib>
+#include <cstdio>
+#include <ctime>
 using namespace std;
 
-extern "C" void minmax(int n, int* tab, int* max, int* min);
+extern "C" void max_simd(int n, unsigned int* tab, unsigned int* max);
 
 int main() {
-    const int rozmiar = 100000;
-    const int liczba_powtorzen = 10000;
+    const int prog = 100000;
+    const int rozmiar = 100;
+    unsigned int tab[rozmiar];
 
-    int tab[rozmiar];
-    srand(2021);
+    // srand(time(0));
+    srand(2137); // dla powtarzalności testów
 
     for(int i=0; i<rozmiar; ++i){
-        tab[i] = rand() % 20192020 - 10000000;
+        tab[i] = rand() % prog;
     }
-    tab[rozmiar-1] = -20000000;
-    int min, max;
 
+    unsigned int max = 0;
     clock_t start, stop;
+
+    printf("max przepalowane:\n");
     start = clock();
 
-    for(int i=0; i<liczba_powtorzen; i++){
-        minmax(rozmiar, tab, &max, &min);
+    for(int i=0; i<rozmiar; ++i){
+        if(max < tab[i])
+            max = tab[i];
     }
 
-    printf("min = %d    max = %d\n", min, max);
-
+    printf("%d\n", max);
     stop = clock();
-    printf("\n time = %f ( %d cykli)", (stop - start)*1.0/CLOCKS_PER_SEC, (stop - start));
+    printf("\ntime = %f (%d cykli)", (stop - start)*1.0/CLOCKS_PER_SEC, (stop - start));
+    printf("\n---------------------------\n");
+
+    max = 0;
+    printf("max simd:\n");
+    start = clock();
+    max_simd(rozmiar, tab, &max);
+    printf("%d\n", max);
+    stop = clock();
+    printf("\ntime = %f (%d cykli)", (stop - start)*1.0/CLOCKS_PER_SEC, (stop - start));
+    printf("\n---------------------------\n");
+
     return 0;
 }
-/*
-  min = -20000000    max = 10191479
-*/
