@@ -2,9 +2,10 @@ global _Z6kopiujPjS_j, _Z5zerujPjj
 
 ; void kopiuj(unsigned int* cel, unsigned int* zrodlo, unsigned int n);
 _Z6kopiujPjS_j:
-; rdi <- cel
-; rsi <- zrodlo
-; rdx <- n
+; rdi - *cel
+; rsi - *zrodlo
+; rdx - n
+
     cld
     mov ecx, edx ; laduje n do rcx
     rep movsd ; rep powtarza instrukcje rcx razy

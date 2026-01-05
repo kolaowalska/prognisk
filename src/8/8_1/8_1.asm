@@ -2,9 +2,10 @@ global _Z6rotateji, _Z6rotatehi
 
 ; unsigned int rotate(unsigned int x, int n = 1);
 _Z6rotateji:
-; edi <- x
-; esi <- n
-; eax <- result
+; edi - x
+; esi - n
+; eax - result
+
     mov ecx, esi ; n -> ecx, cl uzywany przez rol
     and ecx, 0x1f ; n = n & 31 (n mod 32)
     rol edi, cl ; obracamy 32-bitowe x w lewo o cl
