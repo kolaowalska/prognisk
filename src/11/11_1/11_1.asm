@@ -8,75 +8,137 @@ minmax:
 ; rdx - *max
 ; rcx - *min
 
-    test edi, edi
-    jle .exit
+    push ebp
+    mov ebp, esp
+    push ebx
+    push esi
+    push edi
 
-    mov r8, rdx ; r8 = *max
-    mov r9, rcx ; r9 = *min
+    mov ecx, [ebp + 8] ; n
+    mov esi, [ebp + 12] ; tab
+    mov ebx, [ebp + 16] ; *max
+    mov edi, [ebp + 20] ; *min
 
-    ; sprawdzenie parzystosci n
-    test edi, 1
-    jz .n_even
+    test ecx, ecx
+    jle .triv
 
-.n_odd:
-    ; jesli n nieparzyste, zaczynamy od tab[0]
-    mov eax, [rsi] ; min = tab[0]
-    mov edx, eax ; max = tab[0]
-    add rsi, 4 ; i++
-    dec edi ; n--
-    jmp .loop_check
+    cmp ecx, 4
+    jl .tail
 
-.n_even:
-    ; jesli n parzyste, inicjalizacja para (tab[0], tab[1])
-    mov eax, [rsi] ; a
-    mov edx, [rsi + 4] ; b
-    add rsi, 8
-    sub edi, 2
+    ; inicjalizacja wektorow pierwszymi czterema int'ami
+    movdqu xmm0, [esi] ; xmm0 = vmin
+    movdqa xmm1, xmm0 ; xmm1 = vmax
+    add esi, 16
+    sub ecx, 4
 
-    cmp eax, edx
-    jle .loop_check ; if(a <= b) eax = min, edx = max
-    xchg eax, edx ; else swap
-
-.loop_check:
-    test edi, edi
-    jz .store
+    ; 16 int'ow na iteracje
+    cmp ecx, 16
+    jl .loop4_check
 
 align 16
+.loop16:
+    movdqu xmm2, [esi]
+    movdqu xmm3, [esi + 16]
+    movdqu xmm4, [esi + 32]
+    movdqu xmm5, [esi + 48]
+
+    ; zycie to bajka
+    pminsd xmm0, xmm2
+    pmaxsd xmm1, xmm2
+    pminsd xmm0, xmm3
+    pmaxsd xmm1, xmm3
+    pminsd xmm0, xmm4
+    pmaxsd xmm1, xmm4
+    pminsd xmm0, xmm5
+    pmaxsd xmm1, xmm5
+
+    add esi, 64
+    sub ecx, 16
+    cmp ecx, 16
+    jae .loop16
+
+.loop4_check:
+    cmp ecx, 4
+    jl .reduce
+
+align 16
+.loop4:
+    movdqu xmm2, [esi]
+    pminsd xmm0, xmm2
+    pmaxsd xmm1, xmm2
+    add esi, 16
+    sub ecx, 4
+    cmp ecx, 4
+    jae .loop4
+
+.reduce:
+    ; horyzontalnie vmin -> eax
+    movdqa xmm2, xmm0
+    pshufd xmm3, xmm2, 0xB1 ; [b a d c]
+    pminsd xmm2, xmm3 ; [min(a,b) min(a,b) min(c,d) min(c,d)]
+    movdqa xmm3, xmm2
+    pshufd xmm3, xmm3, 0x0E ; swap polowek
+    pminsd xmm2, xmm3
+    movd eax, xmm2 ; eax = min
+
+    ; horyzontalnie vmax -> edx
+    movdqa xmm2, xmm1
+    pshufd xmm3, xmm2, 0xB1
+    pmaxsd xmm2, xmm3 ; [max(a,b) max(a,b) max(c,d) max(c,d)]
+    movdqa xmm3, xmm2
+    pshufd xmm3, xmm3, 0x0E
+    pmaxsd xmm2, xmm3
+    movd edx, xmm2 ; edx = max
+
+    ; pozostale (0, ..., 3)
+    test ecx, ecx
+    jz .save
+
+.scalar_remainder:
+    mov ebp, [esi]
+    cmp ebp, eax
+    cmovl eax, ebp
+    cmp ebp, edx
+    cmovg edx, ebp
+    add esi, 4
+    dec ecx
+    jnz .scalar_remainder
+
+.save:
+    mov [ebx], edx ; *max = max
+    mov [edi], eax ; *min = min
+    jmp .exit
+
+.tail:
+    mov eax, [esi] ; min
+    mov edx, eax ; max
+    add esi, 4
+    dec ecx
+    jz .store
+
 .loop:
-    ; wczytujemy pare (tab[i], tab[i + 1]) = (x, y)
-    mov r10d, [rsi]
-    mov r11d, [rsi + 4]
-    add rsi, 8
-
-    ; r10d = max(x, y), r11d = min(x, y)
-    cmp r10d, r11d
-    mov ecx, r10d ; tmp = x
-    cmovl r10d, r11d ; if(x < y) r10 = y
-    cmovl r11d, ecx ; if(x < y) r11 = x
-
-    ; global_max = max(global_max, max(x, y))
-    cmp r10d, edx
-    cmovg edx, r10d
-
-    ; global_min = min(global_min, min(x, y))
-    cmp r11d, eax
-    cmovl eax, r11d
-
-    sub edi, 2
+    mov ebp, [esi] ; ryzyk fizyk z tym ebp
+    cmp ebp, eax
+    cmovl eax, ebp
+    cmp ebp, edx
+    cmovg edx, ebp
+    add esi, 4
+    dec ecx
     jnz .loop
 
 .store:
-    mov [r8], edx ; *max = max
-    mov [r9], eax ; *min = min
-    ret
+    mov [ebx], edx
+    mov [edi], eax
+    jmp .exit
+
+.triv:
+    xor eax, eax
+    mov [ebx], eax
+    mov [edi], eax
 
 .exit:
-    xor eax, eax
-    mov [rdx], eax
-    mov [rcx], eax
+    pop edi
+    pop esi
+    pop ebx
+    pop ebp
     ret
-
-
-
-
-
