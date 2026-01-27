@@ -17,10 +17,10 @@ void scaleSSE(float *wynik, float *data, int n) {
         __m128 bottom_left = _mm_loadu_ps(bottom); // piksele 0-3
         __m128 bottom_right = _mm_loadu_ps(bottom + 4); // piksele 4-7
 
-        __m128 vertical_left_sum = _mm_add_ps(top_left, bottom_left);
-        __m128 vertical_right_sum = _mm_add_ps(top_right, bottom_right);
+        __m128 vertical_left_sum = _mm_add_ps(top_left, bottom_left); // scalanie gora-dol
+        __m128 vertical_right_sum = _mm_add_ps(top_right, bottom_right); // scalanie gora-dol
 
-        __m128 horizontal_sum = _mm_hadd_ps(vertical_left_sum, vertical_right_sum);
+        __m128 horizontal_sum = _mm_hadd_ps(vertical_left_sum, vertical_right_sum); // scalanie lewo-prawo
         __m128 result = _mm_mul_ps(horizontal_sum, divisor);
 
         _mm_storeu_ps(&wynik[i], result);

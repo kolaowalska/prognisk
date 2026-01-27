@@ -1,6 +1,12 @@
+/*
+kompilacja:
+g++ -march=native main.cpp max.cpp -o main
+*/
+
 #include <cstdlib>
 #include <cstdio>
 #include <ctime>
+#include <immintrin.h>
 using namespace std;
 
 extern "C" void max_simd(int n, unsigned int* tab, unsigned int* max);
