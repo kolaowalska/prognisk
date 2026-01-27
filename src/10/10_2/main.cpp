@@ -1,7 +1,8 @@
 /*
 kompilacja:
-g++ -msse3 main.cpp -o main
+g++ -march=native main.cpp -o main
 */
+
 #include <stdio.h>
 #include <immintrin.h>
 
