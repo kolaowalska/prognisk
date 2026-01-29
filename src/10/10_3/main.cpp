@@ -10,7 +10,6 @@ g++ -march=native main.cpp -o main
 using namespace std;
 // width powinno dzielic sie przez 4
 const int width = 300, height = 168;
-
 void filtr(int imageWidth, int imageHeight, float image[height][width],
            float weight[3][3], float result[height][width]){
 
