@@ -1,52 +1,76 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
-CFLAGS="-m32 -Wall -Wextra -O0"
-CXXFLAGS="-m32 -Wall -Wextra -O0"
-LDFLAGS="-m32"
-ASMFLAGS="-f elf32"
+# usage:
+#   ./cbuild # build 64-bit (default)
+#   ./cbuild 64
+#   ./cbuild 32
 
-project_name=$(basename "$PWD")
+MODE="${1:-64}"
 
-echo "building project $project_name <3"
-echo
+case "$MODE" in
+    64)
+        echo "[mode] 64-bit build"
+        ASMFLAGS="-f elf64"
+        CXXFLAGS="-m64 -Wall -Wextra -O0"
+        LDFLAGS="-m64"
+        ;;
+    32)
+        echo "[mode] 32-bit build"
+        ASMFLAGS="-f elf32"
+        CXXFLAGS="-m32 -Wall -Wextra -O0"
+        LDFLAGS="-m32"
+        ;;
+    *)
+        echo "Usage: $0 [32|64]" >&2
+        exit 1
+        ;;
+esac
+
+PROJECT_NAME="$(basename "$PWD")"
+BIN="$PROJECT_NAME"
+
+echo "<3 cleaning old artifacts"
+rm -f ./*.o "$BIN" core core.* 2>/dev/null || true
+# echo "  → removed old .o files and binary"
 
 if [[ -f main.cpp ]]; then
-    echo "found main.cpp → using g++"
-    compiler="g++"
-    cflags="$CXXFLAGS"
-    mainfile="main.cpp"
+    MAIN=main.cpp
+    COMPILER=g++
 elif [[ -f main.c ]]; then
-    echo "found main.c → using gcc"
-    compiler="gcc"
-    cflags="$CFLAGS"
-    mainfile="main.c"
+    MAIN=main.c
+    COMPILER=gcc
 else
-    echo "ERROR: no main.c or main.cpp found in $PWD"
+    echo "error! could not find main.cpp or main.c in $(pwd) :(("
     exit 1
 fi
 
-echo "[1/3] compiling $mainfile..."
-$compiler $cflags -c "$mainfile" -o main.o
-
+echo "<3 assembling .asm files"
 asm_objects=()
-found_asm=false
-for asm in *.asm *.ASM *.s *.S *.nasm; do
-    [[ -f "$asm" ]] || continue
-    found_asm=true
-    obj="${asm%.*}.o"
-    echo "[2/3] assembling $asm → $obj..."
+shopt -s nullglob
+for asm in *.asm; do
+    obj="${asm%.asm}.o"
+#    echo "  nasm $ASMFLAGS $asm → $obj"
     nasm $ASMFLAGS "$asm" -o "$obj"
     asm_objects+=("$obj")
 done
+shopt -u nullglob
 
-if ! $found_asm; then
-    echo "[2/3] no .asm files found, skipping assembly step."
+if [[ ${#asm_objects[@]} -eq 0 ]]; then
+    echo "  no .asm files found :("
 fi
-echo "[3/3] linking → $project_name"
 
-$compiler $LDFLAGS main.o "${asm_objects[@]}" -o "$project_name"
+echo "<3 compiling $MAIN → main.o"
+# echo "  $COMPILER $CXXFLAGS -c $MAIN -o main.o"
+$COMPILER $CXXFLAGS -c "$MAIN" -o main.o
 
+echo "<3 linking → $BIN"
+# echo "  $COMPILER $LDFLAGS main.o ${asm_objects[*]:-} -o $BIN"
+$COMPILER $LDFLAGS main.o "${asm_objects[@]}" -o "$BIN"
 echo
+
 echo "build complete <3 :)"
-echo "run: ./$project_name"
+echo "running ./$BIN:"
+echo "----------------------------"
+./"$BIN"
+

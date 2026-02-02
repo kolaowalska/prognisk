@@ -55,11 +55,9 @@ fi
 # make sure executable bit is set
 chmod +x "$bin"
 
-echo -e "${GREEN}Build successful: ${bin}${RESET}"
 echo
 echo "-------------------- program output --------------------"
 # run from bin dir to keep output and relative paths predictable
 ( cd "$BIN_DIR" && "./$name" )
-echo "-------------------- program finished --------------------"
+echo "------------------- program finished -------------------"
 echo
-echo -e "${GREEN}Object saved:${RESET} ${obj}"

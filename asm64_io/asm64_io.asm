@@ -1,3 +1,5 @@
+; file from https://github.com/tomasz-kapela/asm64_io
+
 %define NL 10
 %define CF_MASK 00000001h
 %define PF_MASK 00000004h
@@ -16,7 +18,7 @@ char_format       db  "%c", 0
 int_ln_format	    db  "%i", NL, 0
 string_ln_format       db  "%s", NL, 0
 char_ln_format       db  "%c", NL, 0
-reg_format	    db  "Register Dump # %d", NL, 
+reg_format	    db  "Register Dump # %d", NL,
 		        db  "RAX = %.16llX RBX = %.16llX RCX = %.16llX RDX = %.16llX", NL
                     db  "RSI = %.16llX RDI = %.16llX RBP = %.16llX RSP = %.16llX", NL
                     db  "R8  = %.16llX R9  = %.16llX R10 = %.16llX R11 = %.16llX", NL
@@ -54,7 +56,7 @@ global read_int, print_int, print_nl, print_string, read_string
 global read_char, print_char
 global sub_dump_regs, sub_dump_mem, sub_dump_math, sub_dump_stack
 global println_int,  println_string, println_char
-    
+
 ; odklada na stos rejestry, ktore moga by zmieniane zgodnie z ABI 64
 %macro pushall 0
    pushf
@@ -67,9 +69,9 @@ global println_int,  println_string, println_char
    push r9
    push r10
    push r11
-%endmacro  
+%endmacro
 
-; odtwarza ze stosu rejestry, ktore moga by zmieniane zgodnie z ABI 64  
+; odtwarza ze stosu rejestry, ktore moga by zmieniane zgodnie z ABI 64
 %macro popall 0
    pop r11
    pop r10
@@ -78,29 +80,29 @@ global println_int,  println_string, println_char
    pop rcx
    pop rdx
    pop rsi
-   pop rdi 
+   pop rdi
    pop rax
    popf
 %endmacro
 
 ; print_X format
 ;
-; Wywoluje funkcje printf(format, RAX) 
-; argumentem jest tekst formatujący dla printf  
+; Wywoluje funkcje printf(format, RAX)
+; argumentem jest tekst formatujący dla printf
 ; wartość drugiego argumentu podajemy w RAX
 %macro print_X 1
     push rbp
     mov rbp, rsp
     and rsp, -16
     pushall
-    	 
+
 	mov rdi, %1
 	mov rsi, rax
     mov rax, 0
     ;call  __isoc99_scanf
-    ;call printf 
+    ;call printf
     call printf WRT ..plt
-    
+
     popall
     mov rsp, rbp
     pop rbp
@@ -112,7 +114,7 @@ global println_int,  println_string, println_char
     and rsp, -16
 
     pushall
-    
+
 	lea	rax, [rel rbp-8]
 	mov rdi, %1
     ;lea rdi, [rel %1]
@@ -122,7 +124,7 @@ global println_int,  println_string, println_char
     ;call  scanf
     call __isoc99_scanf WRT ..plt
     ;call scanf WRT ..plt
-   
+
     popall
     mov	rax, [rbp-8]
     leave
@@ -134,10 +136,10 @@ read_int:
 
 read_string:
     read_X string_format
-    
+
 read_char:
     read_X char_format
-    
+
 print_int:
     print_X int_format
 
@@ -159,7 +161,7 @@ println_char:
 
 print_nl:
     print_X endl_format
-    
+
 
 
 ;reg_format	    db  "Register Dump # %d", NL
@@ -190,7 +192,7 @@ pf_off:
 	mov	rax, unset_flag
 push_pf:
 	push	rax
-;~ 
+;~
 	test	dword [rbp-8], AF_MASK
 	jz	af_off
 	mov	rax, aux_carry_flag
@@ -259,13 +261,13 @@ push_sf:
 
   mov r9, rdx
   mov r8, rcx
-  mov rcx, rbx        ; EBX 
+  mov rcx, rbx        ; EBX
   mov	rdx, [rbp-16]   ; original EAX
   mov rsi, [rbp+16]   ; # of dump
-  mov rdi, reg_format  
+  mov rdi, reg_format
   mov rax, 0          ; no floating points
   call	printf WRT ..plt
-  
+
   add rsp, 136+4*8   ; clean stack after printf
     ;~ add rsp, 24
 	popall
