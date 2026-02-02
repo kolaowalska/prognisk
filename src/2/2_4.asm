@@ -1,14 +1,14 @@
-%include "asm64_io.inc"
+%include "asmio.inc"
 
 segment .data
-    n_prompt db "wpisz liczbe n:  ", 0 
+    n_prompt db "wpisz liczbe n:  ", 0
     interval_prompt db "wpisz kolejno lewy i prawy koniec przedzialu [a, b]: ", 0
 
 segment .text
     global MAIN
 
 MAIN:
-    enter 0,0 
+    enter 0,0
     push 0;
     call print_nl
     ; RSI - liczba n
@@ -16,10 +16,10 @@ MAIN:
 
     mov rax, n_prompt
     call print_string
-    
+
     call read_int ; wczytujemy n
-    mov rsi, rax 
-    
+    mov rsi, rax
+
     mov rax, interval_prompt
     call print_string
 
@@ -73,7 +73,7 @@ gcd_end:
     call println_int
 
 continue:
-    mov rax, r8 ; rax <- i bo bedziemy inkrementowac 
+    mov rax, r8 ; rax <- i bo bedziemy inkrementowac
     mov rsi, r9 ; rsi <- n
     inc rax
     jmp function

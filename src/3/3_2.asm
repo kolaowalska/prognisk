@@ -1,4 +1,4 @@
-%include "asm64_io.inc"
+%include "asmio.inc"
 default rel
 
 section .data
@@ -19,8 +19,8 @@ find_max:
     push rbp ; wrzucamy base pointer na stos zeby go zapamietac
     mov rbp, rsp ; traktujemy stack pointer jako base pointer
 
-    push rbx 
-    push rsi 
+    push rbx
+    push rsi
 
     mov rcx, [rbp + 16] ; kopiujemy liczbe elementow do rcx
     mov rbx, [rbp + 24] ; przechowujemy wskaznik na tablice w rbx
@@ -45,7 +45,7 @@ find_max:
     jge .next
     mov rax, rdx ; if (rax < rdx), rax = rdx
 
-.next: 
+.next:
     inc rsi
     dec rcx
     jnz .loop

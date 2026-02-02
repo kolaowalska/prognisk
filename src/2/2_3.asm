@@ -1,7 +1,7 @@
-%include "asm64_io.inc"
+%include "asmio.inc"
 
 segment .data
-    in_prompt db "wpisz liczbe n:  ", 0 
+    in_prompt db "wpisz liczbe n:  ", 0
     out_prompt db "rozklad na czynniki pierwsze: ", 0
 
 segment .bss
@@ -10,7 +10,7 @@ segment .text
     global MAIN
 
 MAIN:
-    enter 0,0 
+    enter 0,0
     ; RCX - liczba n ktora chcemy rozlozyc na czynniki pierwsze
     ; RBX - dzielnik ktory bedziemy inkrementowac poczawszy od wartosci 2
 
@@ -19,9 +19,9 @@ MAIN:
     call print_nl
     mov rax, in_prompt
     call print_string
-    
+
     call read_int ; wczytujemy n
-    mov rcx, rax 
+    mov rcx, rax
     mov rbx, 2
 
     mov rax, out_prompt
@@ -38,10 +38,10 @@ while_loop:
     div rbx ; dzielimy rax przez obecny dzielnik
 
     test rdx, rdx
-    jne not_divisible 
+    jne not_divisible
 
     mov rcx, rax ; jesli reszta = 0, to polprodukt kopiujemy do rcx
-    mov rax, rbx 
+    mov rax, rbx
     call println_int ; wypisujemy dzielnik ktory dal reszte 0 jako czynnik pierwszy
     mov rax, rcx ; polprodukt wraca do rax przed nastepna iteracja petli
     jmp while_loop

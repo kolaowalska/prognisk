@@ -1,10 +1,10 @@
-%include "asm64_io.inc"
+%include "asmio.inc"
 
 segment .data
     prompt db "wpisuj liczby calkowite ze znakiem!!  ", 0
     ; RBX - liczba a
     ; RCX - licznik wczytanych liczb podzielnych przez a
-    
+
 segment .text
     global MAIN
 
@@ -33,7 +33,7 @@ div_loop:
     test eax, eax ; jesli zdjelismy juz wszystko, zakoncz petle
     jz end
 
-    xor rdx, rdx 
+    xor rdx, rdx
     cdq ; przedluzenie znaku eax -> edx:eax
     idiv ebx
 

@@ -1,4 +1,4 @@
-%include "asm64_io.inc"
+%include "asmio.inc"
 
 section .data
     str_to_int_prompt db "--- str_to_int ---",0
@@ -39,7 +39,7 @@ str_to_int:
     cmp dl, '-' ; if (dl[0] != '-') loop; else rcx++, rbx++
     jne .loop
 
-    inc rcx 
+    inc rcx
     inc rbx ; i++
 
 .loop:
@@ -76,7 +76,7 @@ int_to_str:
     ; RDX - reszta z dzielenia
     ; RCX - dzielnik (10)
     ; RDI - output buffer (buffer_ptr)
-    ; RSI - iterator petli zapisywania 
+    ; RSI - iterator petli zapisywania
     ; R8 - sign flag
 
     push rbp
@@ -85,7 +85,7 @@ int_to_str:
 
     mov rax, rdi
     xor r8, r8
-    
+
     test rax, rax ; if (rax >= 0) abs; else neg rax, flag = 1
     jge .abs
 
@@ -126,12 +126,12 @@ int_to_str:
 
 .exit:
     mov rax, rsi ; do rax przekazujemy wskaznik na pierwszy znak napisu
-    leave 
+    leave
     ret 16
 
 MAIN:
     enter 0,0
-    mov rax, str_to_int_prompt 
+    mov rax, str_to_int_prompt
     call println_string
 
     mov rax, lbl1
@@ -161,7 +161,7 @@ MAIN:
     mov rdi, 0
     mov rsi, outbuf
     mov rdx, 32
-    call int_to_str        
+    call int_to_str
     call println_string
 
     mov rax, lbl5

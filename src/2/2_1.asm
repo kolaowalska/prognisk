@@ -1,4 +1,6 @@
-segment .data 
+%include "asmio.inc"
+
+segment .data
     n dq 17
     prompt db "podaj liczbe...", 0ah
     prompt_len equ $ - prompt
@@ -18,9 +20,9 @@ _start:
     mov rsi, prompt
     mov rdx, prompt_len
 
-    mov r9, [abs n]
+    mov r9, qword [n]
 
-    cmp r9, 2 
+    cmp r9, 2
     jl for_loop.nonprime ; jesli n < 2, to n nie moze byc pierwsze
     je for_loop.prime ;  jesli n = 2, to n jest pierwsze
 
@@ -29,7 +31,7 @@ _start:
 
     mov rcx, 3
 
-for_loop: 
+for_loop:
     mov r8, rcx ; r8 = i
     imul r8, r8 ; warunek i * i > n
     cmp r8, r9
@@ -50,7 +52,7 @@ for_loop:
     mov rdi, 1
     mov rsi, prime_msg
     mov rdx, prime_len
-    syscall 
+    syscall
 
     jmp exit
 
@@ -59,9 +61,9 @@ for_loop:
     mov rdi, 1
     mov rsi, nonprime_msg
     mov rdx, nonprime_len
-    syscall 
+    syscall
 
 exit:
-    mov rax, 60 
+    mov rax, 60
     xor rdi, rdi
     syscall

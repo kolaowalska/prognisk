@@ -1,4 +1,4 @@
-%include "asm64_io.inc"
+%include "asmio.inc"
 
 section .data
     cipher db "ga","de","ry","po","lu","ki", " -", 0, 0
@@ -27,7 +27,7 @@ find_char:
     cmp ah, dl ; jesli druga litera pasuje, zwracamy pierwsza
     je .return_first
 
-    add rsi, 2 ; i++ 
+    add rsi, 2 ; i++
     jmp .scan_pair
 
 .return_first:
@@ -59,15 +59,15 @@ encrypt:
 
     call find_char
 
-    mov [rbx], al ; zapisujemy odpowiadajacy char 
-    inc rbx ; przesuwamy sie na kolejna litere 
+    mov [rbx], al ; zapisujemy odpowiadajacy char
+    inc rbx ; przesuwamy sie na kolejna litere
     jmp .loop
-    
+
 .exit:
     pop rbx
     ret
 
-MAIN: 
+MAIN:
     enter 0,0
 
     mov rax, decrypted
