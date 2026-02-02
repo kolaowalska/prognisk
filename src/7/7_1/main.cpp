@@ -1,6 +1,6 @@
 #include <iostream>
 
-extern "C" int suma (int n, int * tab);
+extern "C" int suma(int n, int *tab);
 
 int main() {
     int tab[] = {1, 2, 3, 4};
