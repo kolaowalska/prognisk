@@ -15,6 +15,7 @@ clean:
 	@for dir in $(SUBDIRS); do \
 		TARGET=$${dir%/}; \
 		rm -f $$dir/*.o $$dir/$$TARGET; \
+		rm -f $$dir/main; \
 	done
 
 .PHONY: all clean build_internal
