@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# build and run whatever is in a directory, for experiments that are not in the
+# Makefile manifest yet. everything lands in build/scratch/<dirname>/, so the
+# source directory stays clean.
+#
+#   scripts/scratch            # current directory, 64-bit
+#   scripts/scratch 32         # current directory, 32-bit
+#   scripts/scratch 64 src/09_sse/9_2
+set -euo pipefail
+
+BITS="${1:-64}"
+DIR="${2:-$PWD}"
+
+case "$BITS" in
+  32|64) ;;
+  *) echo "usage: scratch [32|64] [dir]" >&2; exit 1 ;;
+esac
+
+DIR="$(cd "$DIR" && pwd)"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+NAME="$(basename "$DIR")"
+OUT="$ROOT/build/scratch/$NAME"
+mkdir -p "$OUT"
+
+CFLAGS=(-m"$BITS" -Wall -Wextra -O0 -g -fno-pie)
+
+if   [[ -f "$DIR/main.cpp" ]]; then MAIN="main.cpp"; CC=g++
+elif [[ -f "$DIR/main.c"   ]]; then MAIN="main.c";   CC=gcc
+else echo "no main.c or main.cpp in $DIR" >&2; exit 1
+fi
+
+objs=()
+echo ">> $MAIN"
+"$CC" "${CFLAGS[@]}" -c "$DIR/$MAIN" -o "$OUT/main.o"
+objs+=("$OUT/main.o")
+
+shopt -s nullglob
+for asm in "$DIR"/*.asm; do
+  obj="$OUT/$(basename "${asm%.asm}").o"
+  echo ">> $(basename "$asm")"
+  nasm -f "elf$BITS" -I "$ROOT/lib/asm64_io/" "$asm" -o "$obj"
+  objs+=("$obj")
+done
+shopt -u nullglob
+
+echo ">> link $NAME"
+"$CC" -m"$BITS" -no-pie "${objs[@]}" -o "$OUT/$NAME"
+
+echo "--- $NAME ---"
+cd "$DIR" && exec "$OUT/$NAME"

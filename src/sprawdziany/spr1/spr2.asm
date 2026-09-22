@@ -29,7 +29,7 @@ oblicz:
     jle .exit
 
     mov eax, tab_ptr
-    fmul [eax]
+    fmul dword [eax] ; tab is float*, and nasm 2.x will not infer the size
 
     fld x
     faddp st1

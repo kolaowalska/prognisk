@@ -1,7 +1,21 @@
-bin
-obj
+build/
 
-src/.idea/
-
+# the build tree is the only place artifacts belong; these catch strays from
+# ad-hoc compiles next to the sources
 *.o
+*.obj
 *.a
+
+# program output (inputs circle.bmp, circle3.bmp and pigeon.bmp are tracked)
+wynik*.bmp
+result.bmp
+dum.bmp
+plik.txt
+
+# qemu occasionally faults while emulating the amd64 toolchain and dumps here
+core
+core.*
+
+.idea/
+.vscode/
+.DS_Store
