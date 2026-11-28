@@ -20,6 +20,7 @@ oblicz:
    mov stop_var, ax ; warunek stopu = a (short - 2 bajty)
    mov result, 1 ; result = 1 (int - 4 bajty)
    mov i, 0 ; i = 0 (short - 2 bajty)
+   jmp warunek ; najpierw sprawdzamy warunek (for, nie do-while)
 
    petla:
       mov eax, result ; eax = result
@@ -29,6 +30,7 @@ oblicz:
       movzx eax, i ; eax = i - rozszerzenie z 16 bitow do 32 (short => int)
       add eax, 1 ; eax = i + 1
       mov i, ax ; i = eax = i + 1 (wykonane zostalo i++)
+   warunek:
       movzx eax, i ; eax = i (nowe i = i++) - znowu rozszerzamy z 16 do 32
 
       cmp ax, stop_var ; ax < stop_var = a
